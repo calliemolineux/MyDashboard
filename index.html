@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Tuesday, December 29</h1>
+
+    <div class="status">
+      <span class="muted">Checked 12 min ago</span>
+      <a class="pill" href="https://takeoff.laminarinnovation.com"><span class="dot"></span>Takeoff up</a>
+      <a class="pill" href="https://week1.tech"><span class="dot"></span>Week1 up</a>
+    </div>
+
+    <nav class="quick-links">
+      <a class="pill" href="https://canvas.tamu.edu">Canvas</a>
+      <a class="pill" href="https://calendar.google.com">Google Calendar</a>
+      <a class="pill" href="https://github.com">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" id="upcoming">
+      <h2>Today &amp; upcoming</h2>
+
+      <h3>Today</h3>
+      <div class="row"><span class="time">10:00 AM</span>Sample study group</div>
+      <div class="row"><span class="time">3:30 PM</span>Sample dentist visit</div>
+
+      <h3>Tomorrow</h3>
+      <div class="row due due-soon"><span class="time">11:59 PM</span>Due: Sample homework 1</div>
+
+      <h3>Friday, January 1</h3>
+      <div class="row"><span class="time">1:00 PM</span>Sample lunch</div>
+      <div class="row due"><span class="time">11:59 PM</span>Due: Sample essay draft</div>
+    </section>
+
+    <section class="card" id="internships">
+      <h2>New internships</h2>
+
+      <a class="row" href="#">
+        <strong>Example Company A</strong>
+        <span class="details">Software Engineer Intern · Austin, TX · 3h ago</span>
+      </a>
+      <a class="row" href="#">
+        <strong>Example Company B</strong>
+        <span class="details">Machine Learning Intern · Remote · 8h ago</span>
+      </a>
+      <a class="row" href="#">
+        <strong>Example Company C</strong>
+        <span class="details">Data Science Intern · Dallas, TX · 1d ago</span>
+      </a>
+      <a class="row" href="#">
+        <strong>Example Company D</strong>
+        <span class="details">Backend Intern · Houston, TX · 2d ago</span>
+      </a>
+    </section>
+
+    <section class="card" id="news">
+      <h2>News</h2>
+
+      <div class="tabs">
+        <button class="tab active">General</button>
+        <button class="tab">Local</button>
+        <button class="tab">Tech</button>
+      </div>
+
+      <a class="row" href="#">
+        Sample headline about something in the world
+        <span class="details">Example Source · 20m ago</span>
+      </a>
+      <a class="row" href="#">
+        Sample headline that is longer, so we can see what happens when it wraps onto a second line
+        <span class="details">Example Source · 1h ago</span>
+      </a>
+      <a class="row" href="#">
+        Another sample headline
+        <span class="details">Example Source · 2h ago</span>
+      </a>
+      <a class="row" href="#">
+        One last sample headline
+        <span class="details">Example Source · 4h ago</span>
+      </a>
+    </section>
+  </main>
+
+</body>
+</html>
