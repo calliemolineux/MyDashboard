@@ -129,6 +129,16 @@ async function loadInternships() {
   }
 }
 
+// Puts today's date in the header, like "Tuesday, December 29"
+function showToday() {
+  document.getElementById("today").textContent = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+showToday();
 loadStatus();
 loadNews();
 loadInternships();
