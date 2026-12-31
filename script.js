@@ -91,5 +91,44 @@ async function loadNews() {
   }
 }
 
+// Builds one internship row: company on top, then role, location and age
+function createInternshipRow(internship) {
+  const row = document.createElement("a");
+  row.className = "row";
+  row.href = internship.link;
+  row.target = "_blank"; // open in a new tab
+
+  const company = document.createElement("strong");
+  company.textContent = internship.company;
+
+  const details = document.createElement("span");
+  details.className = "details";
+  details.textContent = `${internship.role} · ${internship.location} · ${timeAgo(internship.postedAt)}`;
+
+  row.append(company, details);
+  return row;
+}
+
+async function loadInternships() {
+  const list = document.getElementById("internship-list");
+
+  try {
+    const response = await fetch("data/internships.json");
+    const data = await response.json();
+
+    for (const internship of data.internships) {
+      list.append(createInternshipRow(internship));
+    }
+
+    if (data.internships.length === 0) {
+      list.textContent = "No matching internships right now";
+    }
+  } catch (error) {
+    list.textContent = "Internships unavailable";
+    console.error("Could not load internships:", error);
+  }
+}
+
 loadStatus();
 loadNews();
+loadInternships();

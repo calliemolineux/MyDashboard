@@ -29,6 +29,9 @@ jobs:
       - name: Fetch news
         run: node scripts/fetch-news.js
 
+      - name: Fetch internships
+        run: node scripts/fetch-internships.js
+
       - name: Commit and push the new data
         run: |
           git config user.name "github-actions[bot]"
