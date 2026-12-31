@@ -65,27 +65,13 @@
       <h2>News</h2>
 
       <div class="tabs">
-        <button class="tab active">General</button>
-        <button class="tab">Local</button>
-        <button class="tab">Tech</button>
+        <button class="tab active" data-tab="general">General</button>
+        <button class="tab" data-tab="local">Local</button>
+        <button class="tab" data-tab="tech">Tech</button>
       </div>
 
-      <a class="row" href="#">
-        Sample headline about something in the world
-        <span class="details">Example Source · 20m ago</span>
-      </a>
-      <a class="row" href="#">
-        Sample headline that is longer, so we can see what happens when it wraps onto a second line
-        <span class="details">Example Source · 1h ago</span>
-      </a>
-      <a class="row" href="#">
-        Another sample headline
-        <span class="details">Example Source · 2h ago</span>
-      </a>
-      <a class="row" href="#">
-        One last sample headline
-        <span class="details">Example Source · 4h ago</span>
-      </a>
+      <!-- script.js adds the headlines here -->
+      <div id="news-list"></div>
     </section>
   </main>
 

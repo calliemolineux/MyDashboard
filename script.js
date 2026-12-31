@@ -41,4 +41,55 @@ async function loadStatus() {
   }
 }
 
+// Builds one headline row: a link with the source and age underneath
+function createNewsRow(article) {
+  const row = document.createElement("a");
+  row.className = "row";
+  row.href = article.link;
+  row.target = "_blank"; // open in a new tab
+
+  const details = document.createElement("span");
+  details.className = "details";
+  details.textContent = `${article.source} · ${timeAgo(article.publishedAt)}`;
+
+  row.append(article.title, details);
+  return row;
+}
+
+// Replaces the headline list with a new set of articles
+function showArticles(articles) {
+  const list = document.getElementById("news-list");
+  list.replaceChildren();
+
+  for (const article of articles) {
+    list.append(createNewsRow(article));
+  }
+
+  if (articles.length === 0) {
+    list.textContent = "No headlines right now";
+  }
+}
+
+async function loadNews() {
+  try {
+    const response = await fetch("data/news.json");
+    const news = await response.json();
+    const buttons = document.querySelectorAll(".tab");
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        document.querySelector(".tab.active").classList.remove("active");
+        button.classList.add("active");
+        showArticles(news[button.dataset.tab]);
+      });
+    }
+
+    showArticles(news.general);
+  } catch (error) {
+    document.getElementById("news-list").textContent = "News unavailable";
+    console.error("Could not load news:", error);
+  }
+}
+
 loadStatus();
+loadNews();

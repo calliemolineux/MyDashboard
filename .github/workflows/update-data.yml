@@ -26,6 +26,9 @@ jobs:
       - name: Check site status
         run: node scripts/check-status.js
 
+      - name: Fetch news
+        run: node scripts/fetch-news.js
+
       - name: Commit and push the new data
         run: |
           git config user.name "github-actions[bot]"
